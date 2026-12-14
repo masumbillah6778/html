@@ -1,27 +1,24 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Social Media Buttons</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Media Buttons</title>
+
 <style>
-* { 
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
 body {
-  margin: 0;
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   background: #e8edf3;
   font-family: Arial, sans-serif;
 }
 
-/* পুরো স্ক্রিনজুড়ে ব্যাকগ্রাউন্ড ভিডিও */
+/* Background Video */
 .background-video {
   position: fixed;
   inset: 0;
@@ -31,34 +28,36 @@ body {
   z-index: -2;
 }
 
-/* ভিডিওর ওপর হালকা কালো আবরণ, যাতে লেখা স্পষ্ট থাকে */
 .video-overlay {
   position: fixed;
   inset: 0;
   background: linear-gradient(
     135deg,
-    rgba(0, 0, 0, .62),
-    rgba(0, 0, 0, .28)
+    rgba(0,0,0,.62),
+    rgba(0,0,0,.28)
   );
   z-index: -1;
 }
 
+/* Main Page */
 .page-content {
+  width: 100%;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 28px 18px 60px;
+  padding: 28px 16px 50px;
   text-align: center;
+  gap: 25px;
 }
 
+/* Content Section */
 .top-content {
   width: min(1300px, 100%);
-  gap: 50px;
-  padding: 0px 20px 20px;
+  padding: 0 20px 22px;
   border-radius: 20px;
-  background: rgba(12, 20, 28, .42);
+  background: rgba(12,20,28,.42);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid yellow;
@@ -67,41 +66,49 @@ body {
 
 .top-content h1 {
   color: yellow;
-  margin-bottom: 20px;
+  margin: 0 0 22px;
+  padding: 12px 5px;
   border-bottom: 5px solid red;
-  }
-
-
-.main-card {
-  display: flex;
-  gap: 20px;
 }
 
+/* Five Cards Desktop */
+.main-card {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+/* Button Card */
 .button-card {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: .5em;
-  padding: 22px;
+  gap: 8px;
+  padding: 16px;
   border-radius: 24px;
   background: #e8edf3;
   box-shadow:
     inset 10px 10px 2px #fff,
     inset -10px -10px 2px #4442,
-    2px 2px 8px red, -2px -2px 8px green;
+    2px 2px 8px red,
+    -2px -2px 8px green;
 }
 
 .up, .down {
   display: flex;
   flex-direction: row;
-  gap: .5em;
+  gap: 8px;
 }
 
+/* Social Buttons */
 .social-card {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 90px;
-  height: 90px;
+  flex: 1;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
   padding: 0;
   outline: none;
   border: none;
@@ -110,8 +117,11 @@ body {
     inset 5px 5px 2px #fff,
     inset -5px -5px 2px #4442,
     2px 2px 5px #4442;
-  transition: transform .2s ease-in-out, box-shadow .2s ease-in-out;
+  transition:
+    transform .2s ease-in-out,
+    box-shadow .2s ease-in-out;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .card1 { border-radius: 90px 5px 5px 5px; }
@@ -119,11 +129,10 @@ body {
 .card3 { border-radius: 5px 5px 5px 90px; }
 .card4 { border-radius: 5px 5px 90px 5px; }
 
-.social-card svg {
-  width: 30px;
-  height: 30px;
-  fill: currentColor;
-  transition: transform .2s ease-in-out;
+.social-card img {
+  width: 42%;
+  height: 42%;
+  object-fit: contain;
 }
 
 .card1 { color: #cc39a4; }
@@ -131,10 +140,10 @@ body {
 .card3 { color: #24292f; }
 .card4 { color: #5865f2; }
 
-.card1:hover { transform: translate(-5px, -5px); }
-.card2:hover { transform: translate(5px, -5px); }
-.card3:hover { transform: translate(-5px, 5px); }
-.card4:hover { transform: translate(5px, 5px); }
+.card1:hover { transform: translate(-5px,-5px); }
+.card2:hover { transform: translate(5px,-5px); }
+.card3:hover { transform: translate(-5px,5px); }
+.card4:hover { transform: translate(5px,5px); }
 
 .social-card:active {
   box-shadow:
@@ -148,223 +157,343 @@ body {
   outline-offset: 4px;
 }
 
+/* Tablet */
+@media (min-width: 651px) and (max-width: 1050px) {
+  .main-card {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .button-card {
+    padding: 14px;
+  }
+}
+
+/* Mobile: Two Cards Per Row */
+@media (max-width: 650px) {
+  .page-content {
+    padding: 18px 10px 35px;
+    gap: 18px;
+  }
+
+  .top-content {
+    padding: 0 10px 16px;
+    border-radius: 16px;
+  }
+
+  .top-content h1 {
+    margin-bottom: 15px;
+    padding: 10px 5px;
+  }
+
+  .main-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .button-card {
+    padding: clamp(8px, 3vw, 13px);
+    gap: 6px;
+    border-radius: 18px;
+  }
+
+  .up, .down {
+    gap: 6px;
+  }
+
+  .social-card {
+    min-width: 0;
+  }
+
+  .card1:hover { transform: translate(-2px,-2px); }
+  .card2:hover { transform: translate(2px,-2px); }
+  .card3:hover { transform: translate(-2px,2px); }
+  .card4:hover { transform: translate(2px,2px); }
+}
+
+/* Very Small Mobile */
 @media (max-width: 360px) {
-  .button-card { padding: 16px; }
-  .social-card { width: 76px; height: 76px; }
+  .page-content {
+    padding-left: 7px;
+    padding-right: 7px;
+  }
+
+  .top-content {
+    padding-left: 7px;
+    padding-right: 7px;
+  }
+
+  .main-card {
+    gap: 10px;
+  }
+
+  .button-card {
+    padding: 7px;
+    gap: 5px;
+  }
+
+  .up, .down {
+    gap: 5px;
+  }
 }
 </style>
 </head>
+
 <body>
 
-  <video class="background-video" autoplay muted loop playsinline poster="">
-    <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
-  </video>
-  <div class="video-overlay"></div>
+<!-- Background Video -->
+<video class="background-video" autoplay muted loop playsinline>
+  <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+</video>
 
-  <main class="page-content">
+<div class="video-overlay"></div>
 
-   
-    <section class="top-content">
-      <h1> mmm </h1>
-      <div class="main-card">
-        <div class="button-card" aria-label="Social media links">
-          <div class="up">
-            <a class="social-card card1" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <img src="#">
-            </a>
-            <a class="social-card card2" href="#" target="_blank" rel="noopener noreferrer" aria-label="X">
-              <img src="#">
-            </a>
-          </div>
-          <div class="down">
-            <a class="social-card card3" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <img src="#">
-            </a>
-            <a class="social-card card4" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discord">
-              <img src="#">
-            </a>
-          </div>
+<!-- Click Sound -->
+<audio id="clickSound" preload="auto">
+  <source src="YOUR_MP3_SOUND_URL.mp3" type="audio/mpeg">
+</audio>
+
+<main class="page-content">
+
+  <!-- SECTION 1 -->
+  <section class="top-content">
+    <h1>mmm</h1>
+    <div class="main-card">
+
+      <!-- Card 1 -->
+      <div class="button-card">
+        <div class="up">
+          <a class="social-card card1" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <img src="#" alt="">
+          </a>
+          <a class="social-card card2" href="#" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <img src="#" alt="">
+          </a>
         </div>
-
-        <div class="button-card" aria-label="Social media links">
-          <div class="up">
-            <a class="social-card card1" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <img src="#">
-            </a>
-            <a class="social-card card2" href="#" target="_blank" rel="noopener noreferrer" aria-label="X">
-              <img src="#">
-            </a>
-          </div>
-          <div class="down">
-            <a class="social-card card3" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <img src="#">
-            </a>
-            <a class="social-card card4" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discord">
-              <img src="#">
-            </a>
-          </div>
-        </div>
-
-        <div class="button-card" aria-label="Social media links">
-          <div class="up">
-            <a class="social-card card1" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <img src="#">
-            </a>
-            <a class="social-card card2" href="#" target="_blank" rel="noopener noreferrer" aria-label="X">
-              <img src="#">
-            </a>
-          </div>
-          <div class="down">
-            <a class="social-card card3" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <img src="#">
-            </a>
-            <a class="social-card card4" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discord">
-              <img src="#">
-            </a>
-          </div>
-        </div>
-
-        <div class="button-card" aria-label="Social media links">
-          <div class="up">
-            <a class="social-card card1" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <img src="#">
-            </a>
-            <a class="social-card card2" href="#" target="_blank" rel="noopener noreferrer" aria-label="X">
-              <img src="#">
-            </a>
-          </div>
-          <div class="down">
-            <a class="social-card card3" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <img src="#">
-            </a>
-            <a class="social-card card4" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discord">
-              <img src="#">
-            </a>
-          </div>
-        </div>
-
-        <div class="button-card" aria-label="Social media links">
-          <div class="up">
-            <a class="social-card card1" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <img src="#">
-            </a>
-            <a class="social-card card2" href="#" target="_blank" rel="noopener noreferrer" aria-label="X">
-              <img src="#">
-            </a>
-          </div>
-          <div class="down">
-            <a class="social-card card3" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <img src="#">
-            </a>
-            <a class="social-card card4" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discord">
-              <img src="#">
-            </a>
-          </div>
+        <div class="down">
+          <a class="social-card card3" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <img src="#" alt="">
+          </a>
+          <a class="social-card card4" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+            <img src="#" alt="">
+          </a>
         </div>
       </div>
-    </section>
 
-    <br>
-    
-    <section class="top-content">
-      <h1> mmm </h1>
-      <div class="main-card">
-        <div class="button-card" aria-label="Social media links">
-          <div class="up">
-            <a class="social-card card1" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <img src="#">
-            </a>
-            <a class="social-card card2" href="#" target="_blank" rel="noopener noreferrer" aria-label="X">
-              <img src="#">
-            </a>
-          </div>
-          <div class="down">
-            <a class="social-card card3" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <img src="#">
-            </a>
-            <a class="social-card card4" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discord">
-              <img src="#">
-            </a>
-          </div>
+      <!-- Card 2 -->
+      <div class="button-card">
+        <div class="up">
+          <a class="social-card card1" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <img src="#" alt="">
+          </a>
+          <a class="social-card card2" href="#" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <img src="#" alt="">
+          </a>
         </div>
-
-        <div class="button-card" aria-label="Social media links">
-          <div class="up">
-            <a class="social-card card1" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <img src="#">
-            </a>
-            <a class="social-card card2" href="#" target="_blank" rel="noopener noreferrer" aria-label="X">
-              <img src="#">
-            </a>
-          </div>
-          <div class="down">
-            <a class="social-card card3" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <img src="#">
-            </a>
-            <a class="social-card card4" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discord">
-              <img src="#">
-            </a>
-          </div>
-        </div>
-
-        <div class="button-card" aria-label="Social media links">
-          <div class="up">
-            <a class="social-card card1" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <img src="#">
-            </a>
-            <a class="social-card card2" href="#" target="_blank" rel="noopener noreferrer" aria-label="X">
-              <img src="#">
-            </a>
-          </div>
-          <div class="down">
-            <a class="social-card card3" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <img src="#">
-            </a>
-            <a class="social-card card4" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discord">
-              <img src="#">
-            </a>
-          </div>
-        </div>
-
-        <div class="button-card" aria-label="Social media links">
-          <div class="up">
-            <a class="social-card card1" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <img src="#">
-            </a>
-            <a class="social-card card2" href="#" target="_blank" rel="noopener noreferrer" aria-label="X">
-              <img src="#">
-            </a>
-          </div>
-          <div class="down">
-            <a class="social-card card3" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <img src="#">
-            </a>
-            <a class="social-card card4" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discord">
-              <img src="#">
-            </a>
-          </div>
-        </div>
-
-        <div class="button-card" aria-label="Social media links">
-          <div class="up">
-            <a class="social-card card1" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <img src="#">
-            </a>
-            <a class="social-card card2" href="#" target="_blank" rel="noopener noreferrer" aria-label="X">
-              <img src="#">
-            </a>
-          </div>
-          <div class="down">
-            <a class="social-card card3" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <img src="#">
-            </a>
-            <a class="social-card card4" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discord">
-              <img src="#">
-            </a>
-          </div>
+        <div class="down">
+          <a class="social-card card3" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <img src="#" alt="">
+          </a>
+          <a class="social-card card4" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+            <img src="#" alt="">
+          </a>
         </div>
       </div>
-    </section>
-  </main>
+
+      <!-- Card 3 -->
+      <div class="button-card">
+        <div class="up">
+          <a class="social-card card1" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <img src="#" alt="">
+          </a>
+          <a class="social-card card2" href="#" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <img src="#" alt="">
+          </a>
+        </div>
+        <div class="down">
+          <a class="social-card card3" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <img src="#" alt="">
+          </a>
+          <a class="social-card card4" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+            <img src="#" alt="">
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="button-card">
+        <div class="up">
+          <a class="social-card card1" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <img src="#" alt="">
+          </a>
+          <a class="social-card card2" href="#" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <img src="#" alt="">
+          </a>
+        </div>
+        <div class="down">
+          <a class="social-card card3" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <img src="#" alt="">
+          </a>
+          <a class="social-card card4" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+            <img src="#" alt="">
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="button-card">
+        <div class="up">
+          <a class="social-card card1" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <img src="#" alt="">
+          </a>
+          <a class="social-card card2" href="#" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <img src="#" alt="">
+          </a>
+        </div>
+        <div class="down">
+          <a class="social-card card3" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <img src="#" alt="">
+          </a>
+          <a class="social-card card4" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+            <img src="#" alt="">
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- SECTION 2 -->
+  <section class="top-content">
+    <h1>mmm</h1>
+    <div class="main-card">
+
+      <!-- Card 1 -->
+      <div class="button-card">
+        <div class="up">
+          <a class="social-card card1" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <img src="#" alt="">
+          </a>
+          <a class="social-card card2" href="#" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <img src="#" alt="">
+          </a>
+        </div>
+        <div class="down">
+          <a class="social-card card3" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <img src="#" alt="">
+          </a>
+          <a class="social-card card4" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+            <img src="#" alt="">
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="button-card">
+        <div class="up">
+          <a class="social-card card1" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <img src="#" alt="">
+          </a>
+          <a class="social-card card2" href="#" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <img src="#" alt="">
+          </a>
+        </div>
+        <div class="down">
+          <a class="social-card card3" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <img src="#" alt="">
+          </a>
+          <a class="social-card card4" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+            <img src="#" alt="">
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="button-card">
+        <div class="up">
+          <a class="social-card card1" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <img src="#" alt="">
+          </a>
+          <a class="social-card card2" href="#" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <img src="#" alt="">
+          </a>
+        </div>
+        <div class="down">
+          <a class="social-card card3" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <img src="#" alt="">
+          </a>
+          <a class="social-card card4" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+            <img src="#" alt="">
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="button-card">
+        <div class="up">
+          <a class="social-card card1" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <img src="#" alt="">
+          </a>
+          <a class="social-card card2" href="#" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <img src="#" alt="">
+          </a>
+        </div>
+        <div class="down">
+          <a class="social-card card3" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <img src="#" alt="">
+          </a>
+          <a class="social-card card4" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+            <img src="#" alt="">
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="button-card">
+        <div class="up">
+          <a class="social-card card1" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <img src="#" alt="">
+          </a>
+          <a class="social-card card2" href="#" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <img src="#" alt="">
+          </a>
+        </div>
+        <div class="down">
+          <a class="social-card card3" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <img src="#" alt="">
+          </a>
+          <a class="social-card card4" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+            <img src="#" alt="">
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<script>
+const clickSound = document.getElementById("clickSound");
+
+document.querySelectorAll(".social-card").forEach(button => {
+  button.addEventListener("click", function(event) {
+
+    // Placeholder link হলে পেজ উপরে যাবে না
+    if (this.getAttribute("href") === "#") {
+      event.preventDefault();
+    }
+
+    // Click sound
+    if (clickSound) {
+      clickSound.currentTime = 0;
+      clickSound.play().catch(() => {});
+    }
+
+  });
+});
+</script>
+
 </body>
 </html>
